@@ -1,37 +1,30 @@
-"""
-Machwerk Relational Lab – Newtonian Two-Body System
-Relational formulation using TRD structure
-"""
+"""Newtonian two-body reference formulas in SI units, not TRD-derived laws."""
 
 import math
-from trd_structure import TRD
 
 
 G = 6.67430e-11  # gravitational constant (m^3 kg^-1 s^-2)
 
 
 class NewtonTwoBody:
-    """
-    Relational representation of a classical Newtonian two-body system.
-    TRD(m1, m2, r)
-    """
+    """Two positive masses (kg), separation (m); G is supplied externally."""
 
     def __init__(self, m1: float, m2: float, r: float):
-        if r <= 0:
-            raise ValueError("Distance r must be positive.")
-        self.trd = TRD(m1, m2, r)
+        if not all(math.isfinite(x) and x > 0 for x in (m1, m2, r)):
+            raise ValueError("Masses and separation must be finite and positive")
+        self._m1, self._m2, self._r = m1, m2, r
 
     @property
     def m1(self):
-        return self.trd.a
+        return self._m1
 
     @property
     def m2(self):
-        return self.trd.b
+        return self._m2
 
     @property
     def r(self):
-        return self.trd.c
+        return self._r
 
     def gravitational_force(self):
         """
@@ -53,7 +46,7 @@ class NewtonTwoBody:
 
     def circular_orbital_velocity(self):
         """
-        v = sqrt(G (m1 + m2) / r)
+        Relative speed v = sqrt(G (m1 + m2) / r)
         """
         return math.sqrt(G * (self.m1 + self.m2) / self.r)
 
@@ -66,7 +59,7 @@ class NewtonTwoBody:
 
     def structural_summary(self):
         """
-        Returns key relational quantities.
+        Returns symmetric model outputs, not a uniquely invertible state.
         """
         return {
             "force": self.gravitational_force(),
@@ -75,3 +68,7 @@ class NewtonTwoBody:
             "circular_velocity": self.circular_orbital_velocity(),
             "total_energy_circular": self.total_energy_circular_orbit(),
         }
+
+
+if __name__ == "__main__":
+    print(NewtonTwoBody(5.0, 3.0, 10.0).structural_summary())

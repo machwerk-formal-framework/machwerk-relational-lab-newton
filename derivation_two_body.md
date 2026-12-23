@@ -1,87 +1,17 @@
-# Relational Derivation – Newtonian Two-Body System
+# Newtonian two-body reference calculation
 
-## 1. Relational Triple Definition
+This is a conditional calculation within classical Newtonian mechanics, not a derivation of gravity from MACHWERK.
 
-We define the Newtonian two-body system as a relational triple:
+For two positive point masses m₁, m₂ and separation r > 0, with externally supplied G:
 
-TRD(m1, m2, r)
+- Attraction magnitude F = G m₁ m₂ / r².
+- Potential U = −G m₁ m₂ / r (zero at infinity).
+- Reduced mass μ = m₁m₂/(m₁+m₂).
+- Relative circular speed v = √[G(m₁+m₂)/r], from the Newtonian relative equation of motion.
+- Total center-of-mass-frame energy E = μv²/2 + U = U/2 for circular orbits.
 
-where
+The force and potential are finite at each positive finite r in exact arithmetic, but unbounded as r approaches zero. The circular-orbit identity does not establish conservation along a trajectory or the validity domain m₂. A numerical overflow is a floating-point failure, not a physical boundary.
 
-m1 = first mass  
-m2 = second mass  
-r  = relational separation  
+The ordered input triple (m₁,m₂,r) is not a TRD triangle: masses and distances are not commensurable. Use three positive rates or three independently evaluated force magnitudes in the same unit for a comparison triangle. Closure of ratios derived from those values is an identity; a third independently obtained edge provides a consistency check.
 
-No coordinate embedding is assumed.
-
----
-
-## 2. Gravitational Interaction
-
-The Newtonian gravitational force is given by
-
-F = G m1 m2 / r^2
-
-In relational form, this expresses a structural coupling between the product (m1 m2) and the inverse quadratic relation of r.
-
-The interaction is therefore fully determined by the triple:
-
-(m1, m2, r)
-
----
-
-## 3. Potential Energy
-
-The gravitational potential energy is
-
-U = - G m1 m2 / r
-
-This relation depends solely on structural coupling between mass product and inverse separation.
-
----
-
-## 4. Circular Orbit Condition
-
-For a circular orbit:
-
-v^2 / r = G (m1 + m2) / r^2
-
-which yields
-
-v = sqrt(G (m1 + m2) / r)
-
----
-
-## 5. Total Energy (Circular Orbit)
-
-Total energy is given by
-
-E = - G m1 m2 / (2 r)
-
-This demonstrates structural invariance between potential and total energy:
-
-E = U / 2
-
----
-
-## 6. Structural Interpretation
-
-Within the TRD representation:
-
-- m1 and m2 define interaction strength.
-- r defines relational separation.
-- Energy relations emerge from structural coupling.
-
-The system remains fully consistent with classical Newtonian mechanics while expressed purely in relational form.
-
----
-
-## 7. Stability Domain
-
-For r > 0:
-
-- Force is finite.
-- Energy remains bounded.
-- Circular configurations satisfy classical stability conditions.
-
-This confirms m2-consistency of the relational embedding.
+The symmetric output map cannot distinguish swapped labelled masses. A separate finite projection example in boundary_model.py demonstrates all four typed boundaries and greatest-fixed-point validity. No claim is made that its discrete states represent actual orbit evolution.

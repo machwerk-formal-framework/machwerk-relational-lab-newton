@@ -3,6 +3,7 @@ Machwerk Relational Lab – Structural Perturbation Analysis
 """
 
 from newton_relational import NewtonTwoBody
+from math import isfinite
 
 
 def perturb_distance(m1, m2, r, delta):
@@ -21,6 +22,7 @@ def perturb_distance(m1, m2, r, delta):
     print("Original potential energy:", U_original)
     print("Perturbed potential energy:", U_perturbed)
     print("Energy difference dU:", dU)
+    return dU
 
 
 def numerical_gradient(m1, m2, r, delta):
@@ -34,9 +36,12 @@ def numerical_gradient(m1, m2, r, delta):
     U_original = system_original.potential_energy()
     U_perturbed = system_perturbed.potential_energy()
 
+    if not isfinite(delta) or delta == 0:
+        raise ValueError('delta must be finite and nonzero')
     gradient = (U_perturbed - U_original) / delta
 
     print("Numerical dU/dr:", gradient)
+    return gradient
 
 
 if __name__ == "__main__":

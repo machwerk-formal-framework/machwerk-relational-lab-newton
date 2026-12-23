@@ -3,6 +3,7 @@ Machwerk Relational Lab – Relational Structural Analysis
 """
 
 from newton_relational import NewtonTwoBody
+from math import isclose
 
 
 def test_scaling_invariance():
@@ -25,6 +26,8 @@ def test_scaling_invariance():
 
     ratio = force_scaled / force_original
 
+    assert isclose(ratio, 4.0, rel_tol=1e-12)
+    assert isclose(system_scaled.potential_energy()/system_original.potential_energy(), 4.0, rel_tol=1e-12)
     print("Force scaling ratio (expected 4):", ratio)
 
 
@@ -45,6 +48,7 @@ def test_distance_scaling():
 
     ratio = force_scaled / force_original
 
+    assert isclose(ratio, 0.25, rel_tol=1e-12)
     print("Distance scaling ratio (expected 0.25):", ratio)
 
 
