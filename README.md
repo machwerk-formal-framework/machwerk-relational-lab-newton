@@ -46,6 +46,8 @@ TRD (Three-Reaction Dynamics) uses a minimum closed triangle of three comparison
 Stefan Schwarz, *MACHWERK — Formal Conditions of Physical Describability*, second edition:
 https://doi.org/10.5281/zenodo.25557750
 
+**Hardcover (second expanded edition):** 458 pages · ISBN 979-8-1563-2007-3 · [Amazon](https://www.amazon.de/dp/B0HXLKZNP7)
+
 Formal reference repository: https://github.com/machwerk-formal-framework/machwerk-relational-physics
 
 MIT license; original history retained.
